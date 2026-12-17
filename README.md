@@ -15,7 +15,7 @@ Scrape **IndiaMART**, India's largest B2B marketplace, from Python: search by pr
 ## Quick start (Python)
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 ```python
@@ -32,7 +32,7 @@ run = client.actor("rel8ble/indiamart-scraper").call(run_input={
     "minYearsInBusiness": 5,
 })
 
-for s in client.dataset(run["defaultDatasetId"]).iterate_items():
+for s in client.dataset(run.default_dataset_id).iterate_items():
     print(s["supplierName"], s["city"], s["phone"], s.get("gstNumber"), s.get("yearsInBusiness"))
 ```
 

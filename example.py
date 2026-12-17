@@ -40,7 +40,7 @@ def fetch(args):
         run_input["cities"] = args.cities
     client = ApifyClient(token)
     run = client.actor("rel8ble/indiamart-scraper").call(run_input=run_input)
-    return list(client.dataset(run["defaultDatasetId"]).iterate_items())
+    return list(client.dataset(run.default_dataset_id).iterate_items())
 
 
 def score(row):
